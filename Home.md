@@ -1,4 +1,4 @@
-# WordPress Theme Boilerplate with a modern structure by JustCoded 
+# Theme Boilerplate with a modern code structure
 
 Theme Boilerplate is a [WordPress](https://wordpress.org/) starter theme, which can be used for rapid development start. 
 It's highly recommended for big projects (several unique templates, long-scroll landing pages, Custom Post Types and custom queries).
