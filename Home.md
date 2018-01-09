@@ -1,6 +1,6 @@
 # Theme Boilerplate with a modern code structure
 
-Theme Boilerplate is a [WordPress](https://wordpress.org/) starter theme, which can be used for rapid development start. 
+Theme Boilerplate is a [WordPress](https://wordpress.org/) starter theme, which can be used for custom themes rapid development start. 
 It's highly recommended for big projects (several unique templates, long-scroll landing pages, Custom Post Types and custom queries).
 
 This theme requires a plugin [WordPress Theme Framework](https://github.com/justcoded/wordpress-theme-framework/wiki).
