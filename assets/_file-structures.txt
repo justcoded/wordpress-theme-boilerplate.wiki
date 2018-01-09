@@ -1,0 +1,69 @@
+
+
+	├── app/
+	│   ├── Admin/
+	│   ├── Models/
+	│   ├── Post_Type/
+	│   ├── Taxonomy/
+	│   ├── Widgets/
+	│   ├── Supports/
+	│   └── Theme.php
+	├── assets/
+	│   ├── css/
+	│   ├── js/
+	│   └── .htaccess
+	├── config/
+	│   ├── ...
+	│   └── just-responsive-images.php
+	├── inc/
+	│   ├── helpers.php
+	│   ├── hooks.php
+	│   └── template-funcs.php
+	├── views/
+	│   ├── layouts/
+	│   ├── page/
+	│   ├── post/
+	│   └── search/
+    ├── .htaccess
+    ├── style.css
+    ├── index.php
+    ├── functions.php
+    ├── requirements.php
+    └── woocommerce.php
+
+
+
+
+	├── composer.json           # → Manage versions of WordPress, plugins & dependencies
+	│
+	├── environments/           # → Environment specific configs
+	│   ├── .htaccess           # → Security: deny access to configs
+	│   ├── development.php     # → Development config
+	│   ├── staging.php         # → Staging config (By default is similar to Production)
+	│   └── production.php      # → Production config
+	│
+	├── cms/                    # → WordPress core (never edit)
+	│
+	├── wp-content/             # → WordPress wp-content
+	│   ├── mu-plugins/         # → Must use plugins
+	│   │   ├── secure-rewrites.php    # → Security: Patch default mod-rewrites
+	│   │   └── mu-autoload.php        # → Must use plugins autoloader
+	│   ├── plugins/            # → Plugins
+	│   ├── themes/             # → Themes
+	│   └── uploads/            # → Uploads
+	│       └── .htaccess       # → Security: deny PHP scripts to be executed
+	│
+	├── vendor/                 # → Composer packages (never edit)
+	│
+    ├── .htaccess.example       # → WordPress mod-rewrite rules example file
+    │                               mod-deflate, mod-expire config for Google Page Speed,
+    │                               security rules
+    ├── .env.example            # → Main configuration vairables, like database, site url
+    │
+    ├── .gitignore              # → Basic GIT ignore rules
+    ├── index.php               # → WordPress view bootstrapper
+    ├── wp-cron.php             # → WordPress cron bootstrapper
+    ├── wp-config.php           # → Primary WP config file (no edit required to start)
+    ├── robots.txt              # → Search bots rules
+    └── README.md               # → Deployment instructions
+
