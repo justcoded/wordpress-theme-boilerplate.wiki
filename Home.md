@@ -1,6 +1,6 @@
-# WordPress Boilerplate Theme with a modern structure by JustCoded 
+# WordPress Theme Boilerplate with a modern structure by JustCoded 
 
-Boilerplate Theme is a [WordPress](https://wordpress.org/) starter theme, which can be used for rapid development start. 
+Theme Boilerplate is a [WordPress](https://wordpress.org/) starter theme, which can be used for rapid development start. 
 It's highly recommended for big projects (several unique templates, long-scroll landing pages, Custom Post Types and custom queries).
 
 This theme requires a plugin [WordPress Theme Framework](https://github.com/justcoded/wordpress-theme-framework/wiki).
@@ -40,6 +40,10 @@ Stay <abbr title="Don't repeat yourself">DRY</abbr>!
 
 Theme files are nice and clean, but Theme Framework has a lot of hooks to make your WordPress more secure,
 clean up and optimize final generated HTML.
+
+## Boilerplate-based theme generator
+
+As a part of [WordPress Starter](https://github.com/justcoded/wordpress-starter) we have custom composer commands, which generates a theme with a custom name, namespace and textdomain.
 
 **************************
 **Next:** 
