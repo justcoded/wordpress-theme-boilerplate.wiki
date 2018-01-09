@@ -34,6 +34,57 @@
 
 
 
+
+	├── app/                    # → Main theme code should be added here
+	│   ├── Admin/              # → Custom Dashboard features
+	│   │   └── ThemeSettings.php       # → Theme Settings page based on Titan Admin Panels
+	│   ├── Models/             # → Page/Section data providers
+	│   │   └── Homepage.php            # → Example of custom post type query for Homepage
+	│   ├── Post_Type/          # → Registration of Custom Post Types
+	│   │   └── Employee.php            # → CPT Example
+	│   ├── Taxonomy/           # → Registration of Custom Taxonomies
+	│   │   └── Department.php          # → Taxonomy Example
+	│   ├── Widgets/            # → Custom theme widgets
+	│   │   └── Slider.php              # → Widget Example
+	│   ├── Supports/           # → 3d-party plugins support hooks/feautres
+	│   │   └── Autoptimize.php         # → CSS/JS cache/combine advanced configuration
+	│   └── Theme.php           # → Main theme class, which registers all other components
+	│
+	├── assets/                 # → Public assets should be placed here
+	│   ├── css/
+	│   ├── js/
+	│   └── .htaccess           # → Security: allow access to public files
+	│
+	├── config/                 # → Specific configuration files for 3d-party plugins/libraries
+	│   ├── ...
+	│   └── just-responsive-images.php  # → Responsive/Retina images support plugin
+	│
+	├── inc/                    # → Simple functions, which are not related to a specific component
+	│   ├── helpers.php         # → Helper functions like data formatters or adapter functions
+	│   ├── hooks.php           # → Registering some template related hooks (like body class logic, etc.)
+	│   └── template-funcs.php  # → "The"-loop related functions (like posted_on(), etc.)
+	│
+	├── views/                  # → Templates
+	│   ├── layouts/            # → Template wrapper templates
+	│   │   ├── html.php            # → Base <html> tags wrapper
+	│   │   └── main.php            # → Default layout with header, footer and sidebar
+	│   ├── partials/           # → Generic templates similar for several templates, section-independent
+	│   │   ├── header.php          # → Usual header template
+	│   │   ├── footer.php          # → Usual footer template
+	│   │   └── sidebar.php         # → Usual sidebar template
+	│   ├── page/               # → Page templates (like front-page, page-*, etc.)
+	│   ├── post/               # → Post templates (like index, archive, single, etc.)
+	│   └── search/             # → Search templates
+	│
+    ├── .htaccess               # → Security: deny access to a theme codebase
+    ├── style.css               # → Theme declaration file
+    ├── index.php               # → Theme Wrapper launcher
+    ├── functions.php           # → Theme features loader, only requires all theme features
+    ├── requirements.php        # → Requirements checker
+    └── woocommerce.php         # → WooCommerce plugin compatibility (loads from /views/woocommerce/*)
+
+
+
 	├── composer.json           # → Manage versions of WordPress, plugins & dependencies
 	│
 	├── environments/           # → Environment specific configs
