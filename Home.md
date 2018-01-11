@@ -14,7 +14,7 @@ We totally separated registration of hooks and components, query logic and the t
 ![File structure](assets/boilerplate-file-structure.png)
 
 
-## OOP, Autoload
+## Object-oriented. Code autoload
 
 Main code is written with classes, using best practices of inheritance and incapsulation. 
 Autoload technique helps to load only classes we need for particular page (faster loading).

@@ -27,6 +27,7 @@ Theme root looks like this:
 ## `assets` folder
 
 Assets are public downloadable resources such as CSS, JavaScript, fonts and images. 
+
 Theme doesn't have any gulp/webpack json settings here, because we prefer to keep theme assets 
 clean and do not overload it with source SCSS files or a lot of javascript libraries.
 
@@ -81,7 +82,7 @@ You can find main principles we use at the end of this article._
 
 ## `inc` folder
 
-Some cases still requires simple functions like helpers, generic hooks registration or some html-related 
+Some cases still require simple functions like helpers, generic hooks registration or some html-related 
 template print functions. We moved them to a separate folder, called `inc`:
 
 	│
