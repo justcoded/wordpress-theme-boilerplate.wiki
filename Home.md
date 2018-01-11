@@ -29,10 +29,10 @@ When you develop a big site with lot of custom templates it's extremely useful t
 Furthermore, folders grouping does not break standard WordPress [Template Hierarchy](https://developer.wordpress.org/themes/basics/template-hierarchy/). 
 You can use all the same template names as you usually do. Just place them in a post-type-related folder! 
 
-## Theme Wrapper
+## Template Inheritance
 
 We added modern template inheritance system based on layouts (very similar to Laravel and Yii frameworks). 
-In WordPress this feature is called a "Theme Wrapper" technique. Markup is handled by one layout file 
+Some WordPress developers call it a "Theme Wrapper". Markup is handled by one layout file 
 (or more if needed) instead of being scattered across all template files like typical themes.
 Stay <abbr title="Don't repeat yourself">DRY</abbr>!
 
