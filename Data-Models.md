@@ -76,4 +76,4 @@ $model = new Homepage();
 
 **************************
 **Next:** 
-[Assets Cache Combine](https://github.com/justcoded/wordpress-theme-boilerplate/wiki/9.-Assets-Cache-Combine)
+[Assets Cache Combine](Assets-Cache-Combine)

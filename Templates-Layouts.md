@@ -295,4 +295,4 @@ registered by `wp_head()`. With layouts `wp_head()` is called **AFTER** the cont
 
 **************************
 **Next:** 
-[Post Types and Taxonomies](https://github.com/justcoded/wordpress-theme-boilerplate/wiki/7.-Post-Types-and-Taxonomies)
+[Post Types and Taxonomies](Post-Types-and-Taxonomies)

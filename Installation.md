@@ -59,4 +59,4 @@ on frontend.*
 
 **************************
 **Next:** 
-[Theme Structure](https://github.com/justcoded/wordpress-theme-boilerplate/wiki/2.-Theme-Structure)
+[Theme Structure](Theme-Structure)

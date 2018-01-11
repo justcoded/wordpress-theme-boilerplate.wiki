@@ -200,4 +200,4 @@ class Theme extends \JustCoded\WP\Framework\Theme {
 
 **************************
 **Next:** 
-[Theme Functionality](https://github.com/justcoded/wordpress-theme-boilerplate/wiki/4.-Theme-Functionality)
+[Theme Functionality](Theme-Functionality)

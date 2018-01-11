@@ -41,4 +41,4 @@ _Example: `{prefix}_posted_on()` printed formatted post date_
 
 **************************
 **Next:** 
-[Templates Hierarchy](https://github.com/justcoded/wordpress-theme-boilerplate/wiki/5.-Templates-Hierarchy)
+[Templates Hierarchy](Templates-Hierarchy)

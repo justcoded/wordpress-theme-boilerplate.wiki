@@ -170,4 +170,4 @@ Hello_World_Page::instance();
 
 **************************
 **Next:** 
-[Theme Setup](https://github.com/justcoded/wordpress-theme-boilerplate/wiki/3.-Theme-Setup)
+[Theme Setup](Theme-Setup)

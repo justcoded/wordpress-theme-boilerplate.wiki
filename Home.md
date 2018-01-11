@@ -11,7 +11,7 @@ Theme Framework consists a base code, which can be used to create your very own 
 The organization of a theme is very similar to a modern PHP Frameworks. 
 We totally separated registration of hooks and components, query logic and the templates.
 
-![File structure](https://github.com/justcoded/wordpress-theme-boilerplate/wiki/assets/boilerplate-file-structure.png)
+![File structure](assets/boilerplate-file-structure.png)
 
 
 ## OOP, Autoload
@@ -47,4 +47,4 @@ As a part of [WordPress Starter](https://github.com/justcoded/wordpress-starter)
 
 **************************
 **Next:** 
-[Installation](https://github.com/justcoded/wordpress-theme-boilerplate/wiki/1.-Installation)
+[Installation](Installation)

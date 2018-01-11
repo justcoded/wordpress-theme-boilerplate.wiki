@@ -154,4 +154,4 @@ class Theme extends \JustCoded\WP\Framework\Theme {
 
 **************************
 **Next:** 
-[Data Models](https://github.com/justcoded/wordpress-theme-boilerplate/wiki/8.-Data-Models)
+[Data Models](Data-Models)
