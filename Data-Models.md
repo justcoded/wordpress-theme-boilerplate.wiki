@@ -108,11 +108,11 @@ class Employees extends \JustCoded\WP\Framework\Objects\Model {
 	 */
 	public function get_archive() {
 		return $this->archive_query( array(
-	    	'post_type'	    => Employee::$ID,
-	    	'post_status'	=> Employee::STATUS_PUBLISH,
-	    	'order'	        => Employee::SORT_ASC,
-	    	'orderby'	    => Employee::ORDERBY_DATE,
-	    ), __METHOD__ );
+			'post_type'     => Employee::$ID,
+			'post_status'   => Employee::STATUS_PUBLISH,
+			'order'         => Employee::SORT_ASC,
+			'orderby'       => Employee::ORDERBY_DATE,
+		), __METHOD__ );
 	}
 }
 ```
