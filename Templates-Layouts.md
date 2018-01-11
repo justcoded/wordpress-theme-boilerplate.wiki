@@ -194,10 +194,10 @@ $this->extends( 'layouts/main' );
 // Our page specific markup and loop goes here 
 ```
 
-We include all templates inside a View class instance, that's why we have `$this` variable, which is
-pointing to a View class instance.
+We include all templates inside a View class instance, that's why `$this` variable is available 
+inside view files and is pointing to a View class instance.
 
-`extends()` method simply memorize the template to inherit and starts the output buffer.
+`extends()` method simply memorize the layout to inherit from and starts the output buffer.
 
 _(for detailed explanation see Theme Framework [documentation](https://github.com/justcoded/wordpress-theme-framework/wiki/Component-View))_
 
@@ -275,7 +275,7 @@ Template Hierarchy Codex Page.
 
 ## Layouts load process
 
-During dayly usage of layouts we found several issues, which can happen with some 3d-party plugins.
+During daily usage of layouts we found several issues, which can happen with some 3d-party plugins.
 Some plugins try to use javascript directly inside `the_content()` and they think the script is already
 registered by `wp_head()`. With layouts `wp_head()` is called **AFTER** the content part is generated!
 
@@ -283,14 +283,14 @@ registered by `wp_head()`. With layouts `wp_head()` is called **AFTER** the cont
 
     HTTP Request → WP index.php → wp-config → WP core → Theme functions.php   
         → WP Hooks (setup_theme, init …) → WP Query 
-        → {template} → get_header → content → get_footer
+        → {template} → get_header → CONTENT → get_footer
     
 **Layout-based request cycle**
 
     HTTP Request → WP index.php → wp-config → WP core 
         → Theme functions.php → /app/Theme.php → Theme component objects  
         → WP Hooks (setup_theme, init …) → WP Query 
-        → {view} → {Model} → generating main content
+        → {view} → {Model} → CONTENT
         → {layout file} → get_header / get_footer
 
 **************************

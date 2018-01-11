@@ -3,8 +3,8 @@ separate application **Data layer** from **View layer**.
 
 We recommend to keep Models small and group data functions in Models by such criteria:
 
-* The page, where these data queries used (example: Homepage).
-* The section of the site (example: Portfolio - can have methods, which are required in all portfolio block all over the site)
+* The page, where these data queries used _(example: Homepage)_.
+* The section of the site _(example: Testimonials - can have methods, which are required in all blocks all over the site)_.
 
 Models help us to keep templates clean from business logic and data queries.
 
@@ -27,11 +27,6 @@ namespace Boilerplate\Theme\Models;
 use JustCoded\WP\Framework\Objects\Model;
 use Boilerplate\Theme\Post_Type\Partner;
 
-/**
- * Model to control data of the homepage
- *
- * @property \WP_Query $partners
- */
 class Homepage extends Model {
 	/**
 	 * Get partners query to be used in home views inside the loop
@@ -72,6 +67,55 @@ $model = new Homepage();
 
 // ...
 
+```
+
+### `WP_Query` inside Models
+
+There are 2 special methods to run WP_Query inside Models:
+
+* `wp_query($params, __METHOD__)` used to create WP_Query object for simple queries without pagination. It also cache this query in parent Model class.
+* `archive_query($params, __METHOD__)` used to create WP_Query with pagination support. Useful if you use static page as Custom Post Type archive.
+
+**Example**
+
+```php
+<?php
+namespace Boilerplate\Theme\Models;
+
+use Boilerplate\Theme\Post_Type\Employee;
+
+class Employees extends \JustCoded\WP\Framework\Objects\Model {
+	/**
+	 * Get featured employees for sidebar box
+	 *
+	 * @return \WP_Query
+	 */
+	public function get_featured() {
+		return $this->wp_query( array(
+			'post_type'      => Employee::$ID,
+			'post_status'    => Employee::STATUS_PUBLISH,
+			'order'          => Employee::SORT_DESC,
+			'orderby'        => Employee::ORDERBY_DATE,
+			'tag'            => 'featured',
+			'posts_per_page' => 4,
+		), __METHOD__ );
+	}
+
+	/**
+	 * Get archive employees query, which can be used with pagination functions
+	 *
+	 * @return \WP_Query
+	 */
+    public function get_archive() {
+		return $this->archive_query( array(
+            'post_type'      => Employee::$ID,
+            'post_status'    => Employee::STATUS_PUBLISH,
+            'order'          => Employee::SORT_ASC,
+            'orderby'        => Employee::ORDERBY_DATE,
+            'posts_per_page' => 4,
+        ), __METHOD__ );
+    }
+}
 ```
 
 **************************

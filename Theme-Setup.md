@@ -52,7 +52,7 @@ a lot of properties and methods you can overwrite to configure your theme.
 | -------- |  ----------- |
 | **__construct** | Init theme hooks, call feature registration methods. Clean up some unnecessary WordPress stuff. |
 | **init_views_templates** <br> _construct_ | Init new Template Hierarchy based on "views" folder and load Views engine. |
-| **init** <br> _construct_ | Called right away after constructor. You can define/call additional actions here in child class |
+| **init** <br> _construct_ | Called right after constructor. You can define/call additional actions here in child class |
 | **activate** <br> _(a)after_switch_theme_ | Theme activation hook |
 | **deactivate** <br> _(a)switch_theme_ | Theme deactivation hook. |
 | **theme_setup** <br> _(a)after_setup_theme_ | Main theme setup callback in WordPress. Register different features based on Property values. |
