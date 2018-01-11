@@ -102,19 +102,18 @@ class Employees extends \JustCoded\WP\Framework\Objects\Model {
 	}
 
 	/**
-	 * Get archive employees query, which can be used with pagination functions
+	 * Get archive employees query, whic
 	 *
 	 * @return \WP_Query
 	 */
-    public function get_archive() {
+	public function get_archive() {
 		return $this->archive_query( array(
-            'post_type'      => Employee::$ID,
-            'post_status'    => Employee::STATUS_PUBLISH,
-            'order'          => Employee::SORT_ASC,
-            'orderby'        => Employee::ORDERBY_DATE,
-            'posts_per_page' => 4,
-        ), __METHOD__ );
-    }
+	    	'post_type'	    => Employee::$ID,
+	    	'post_status'	=> Employee::STATUS_PUBLISH,
+	    	'order'	        => Employee::SORT_ASC,
+	    	'orderby'	    => Employee::ORDERBY_DATE,
+	    ), __METHOD__ );
+	}
 }
 ```
 
