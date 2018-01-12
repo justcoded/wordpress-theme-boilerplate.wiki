@@ -119,4 +119,4 @@ class Employees extends \JustCoded\WP\Framework\Objects\Model {
 
 **************************
 **Next:** 
-[Theme Options Page](Theme-Options-Page)
+[Theme Functionality](Theme-Functionality)

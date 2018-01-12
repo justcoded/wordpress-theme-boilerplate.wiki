@@ -1,11 +1,11 @@
 ## Files Structure
 
 The organization of a theme is very similar to a modern PHP Frameworks. 
-All code is divided into 5 main parts:
+All code is divided into 5 main folders:
 
-* `app/` - contains object-oriented code for all theme features and data providers
+* `app/` - contains theme Components and Models definition (object-oriented code for all theme features and data providers)
 * `inc/` - contains simple functions, which are required inside the theme (like helpers or template functions)
-* `views/` - theme templates
+* `views/` - theme templates 
 * `assets/` - theme public files like css and javascript
 * `config/` _(optional)_ - different configuration data 
 
@@ -24,7 +24,7 @@ Theme root looks like this:
     ├── requirements.php        # → Requirements checker 
     └── woocommerce.php         # → WooCommerce plugin compatibility (loads from /views/woocommerce/*)
 
-## `assets` folder
+### `assets` folder
 
 Assets are public downloadable resources such as CSS, JavaScript, fonts and images. 
 
@@ -46,7 +46,7 @@ Example of assets folder structure:
 	│   └── .htaccess           # → Security: allow access to public files
 	│
 
-## `app` code base
+### `app` code base
 
 `app` folder contains all theme custom features and data-related logic code. Each theme component 
 is represented by independent class object, one class definition per file. 
@@ -74,13 +74,9 @@ Theme is loaded inside `functions.php`. During the code execution we create a si
 `Theme` class object, which is defined inside `app/Theme.php`. This class do pretty standard things,
 like describing sidebars, widgets, post types, image sizes, etc.
 
-All classes are included with lazy load technique ([spl autoload](http://php.net/manual/en/language.oop5.autoload.php)).
-So code is loaded "on demand", only when it is required.
+Also `Theme` defines other Components (like Load More, Contact Form 7 support, etc.).  
 
-_All `app` code is object-oriented and we follow latest best practices for using object-oriented code inside a WordPress.
-You can find main principles we use at the end of this article._ 
-
-## `inc` folder
+### `inc` folder
 
 Some cases still require simple functions like helpers, generic hooks registration or some html-related 
 template print functions. We moved them to a separate folder, called `inc`:
@@ -92,7 +88,7 @@ template print functions. We moved them to a separate folder, called `inc`:
 	│   └── template-funcs.php  # → "The"-loop related functions (like posted_on(), etc.)
 	│
 
-## `views` templates
+### `views` templates
 
 All templates is moved to a separate folder, called `views` (modern name of php templates, used inside 
 PHP Frameworks). Views templates can inherit each other.
@@ -112,61 +108,63 @@ Default views folder has such required folders:
 	│   ├── post/               # → Post templates (like index, archive, single, etc.)
 	│   └── search/             # → Search templates
 	│
+	
+You can read more details in [Templates Hierarchy](Templates-Hierarchy) and [Templates Layouts](Templates-Layouts) topics. 
 
-**************************
+## Loading process
 
-# Object-Oriented Code for WordPress
+During WordPress load it includes theme `functions.php` file. We tried to keep this file as simple as possible.
+Inside this file we do the following things:
 
-Object-Oriented code has a lot of advantages over old procedural code style. A lot of WordPress developers
-are already using these principles to build their themes and plugins.
+* Check theme requirements (framework plugin installed and activated).
+* Include theme helper functions (`/inc/*`).
+* Register Autoloader to load classes automatically from `/app/` folder.
+* Launch Theme Setup by creating a `Theme` class instance.
+* Registers Theme Options page by creating a `Theme_Settings` class instance.
 
-If you are new to OOP we recommend to read some articles about it first:
-- [WPMUDEV](https://premium.wpmudev.org/blog/advanced-wordpress-development-introduction-to-oop/)
-- [Envato Tuts+](https://code.tutsplus.com/series/object-oriented-programming-in-wordpress--cms-699)
-- [WP Engine](https://wpengine.com/resources/ultimate-guide-object-oriented-php-wordpress-developer/)
+All other classes are included "on demand", based on [PSR-4 Autoloader](Getting-Started).
 
-**Object-oriented architecture** (based on [SOLID](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design))):
-
-- One PHP source file per class definition
-- One class should represent one feature or component (however can include other classes if needed)
-- Group class files in folder by logic meaning (Post type, Model, Taxonomy, etc.)
-- Use namespaces to keep class names clean
-- We follow WordPress Coding Standards for class naming, however we follow PSR-2 standard in file naming
-(because it's easier to read/navigate component names as file names) 
-
-**Classes structure principles**
-
-- If your class registers any hooks - it should implement Singleton design pattern _(to be able to remove hook if necessary)_
-- All hooks should be registered in class construct method and take public method of current object as a callback parameter
-- Hooks registration is activated by creating a class instance somewhere in the code
-
-Hooks registration object-oriented example:
-
+**functions.php**
 ```php
 <?php
-namespace MyVendor\MyPackage\Admin;
+/**
+ * JustCoded Theme Boilerplate functions and definitions.
+ */
 
-use JustCoded\WP\Framework\Objects\Singleton;
+/**
+ * We need to check that required plugins are active and installed
+ */
+require_once get_template_directory() . '/requirements.php';
+if ( ! Just_Theme_Framework_Checker::single()->check_requirements() ) {
+	// terminate if titan plugin is not activated.
+	return;
+}
 
-class Hello_World_Page {
-	use Singleton;
+require_once get_template_directory() . '/inc/helpers.php';
+require_once get_template_directory() . '/inc/hooks.php';
+require_once get_template_directory() . '/inc/template-funcs.php';
 
-	protected function __construct() {
-		add_action( 'admin_menu', array($this,'admin_menu') );
-	}
+/**
+ * Wrap theme start code into a function to be able to use child theme.
+ * this code will be executed inside child theme.
+ */
+if ( ! function_exists( 'boilerplate_theme_starter' ) ) {
+	/**
+	 * Theme launcher function
+	 */
+	function boilerplate_theme_starter() {
+		new \JustCoded\WP\Framework\Autoload( 'Boilerplate\Theme', get_template_directory() . '/app' );
 
-	public function admin_menu() {
-		add_options_page( 'My Options', 'My Options', 'manage_options', 'my-feature', array($this, 'render_page') );
-	}
-	
-	public function render_page() {
-		echo 'Hello World!';
+		$theme    = \Boilerplate\Theme\Theme::instance();
+		$settings = \Boilerplate\Theme\Admin\Theme_Settings::instance();
 	}
 }
 
-// create an instance and run hooks registration.
-Hello_World_Page::instance();
-
+/**
+ * Finally run our Theme setup
+ * and ThemeOptions setup
+ */
+boilerplate_theme_starter();
 ```
 
 **************************

@@ -154,4 +154,4 @@ class Theme extends \JustCoded\WP\Framework\Theme {
 
 **************************
 **Next:** 
-[Data Models](Data-Models)
+[Theme Options Page](Theme-Options-Page)

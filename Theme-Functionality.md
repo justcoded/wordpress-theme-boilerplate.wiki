@@ -39,6 +39,7 @@ _Example: `{prefix}_posted_on()` printed formatted post date_
 | {prefix}_entry_footer() | Print formatted post categories, tags and other meta info |
 
 
+
 **************************
 **Next:** 
-[Templates Hierarchy](Templates-Hierarchy)
+[Post Types and Taxonomies](Post-Types-and-Taxonomies)

@@ -1,15 +1,13 @@
-Theme registration and features definition can be found inside `app/Theme` class. Class instance should
-be created inside theme `functions.php` file (you need to register your namespace inside Autoloader first). 
-Theme should extends Framework `Theme` class. Parent class implements Singleton pattern, so you should call 
- static method to create an instance. 
+Theme setup is started from creating an instance of `{Vendor}\Theme\Theme` class, defined 
+inside `app/Theme.php` file (instance is created inside theme `functions.php` file).
+ 
+> Your class should extends from `\JustCoded\WP\Framework\Theme` class!
 
 **functions.php**
 ```php
 <?php
     // ... other code
-    
-    // register spl autoload for custom namespace
-    new \JustCoded\WP\Framework\Autoload( 'Boilerplate\Theme', get_template_directory() . '/app' );
+
     // create theme instance
     $theme    = \Boilerplate\Theme\Theme::instance();
 ```
@@ -29,8 +27,14 @@ class Theme extends \JustCoded\WP\Framework\Theme {
 }
 ```
 
-There are few abstract methods, which have to be declared (like `register_assets` method). And there are
-a lot of properties and methods you can overwrite to configure your theme.
+**`\JustCoded\WP\Framework\Theme`** base class has a lot of properties and methods, which already have some
+registered hooks and extending WordPress functionality.
+
+You will need to create `register_assets()` method inside your Theme class. This method register styles and
+scripts to be included in `wp_head()` or `wp_footer()`. After that you can re-write some base properties or
+methods to re-configure your theme (or you can add new features if you need of course).
+
+Below you can find a full list of properties and methods available in `\JustCoded\WP\Framework\Theme`.
 
  ### Class Properties
 
@@ -72,7 +76,7 @@ a lot of properties and methods you can overwrite to configure your theme.
 
 > _\(a\) is an action hook;_  
 > _\(f\) is a filter hook_  
- 
+
 ### Theme definition example
 
 ```php
@@ -198,6 +202,12 @@ class Theme extends \JustCoded\WP\Framework\Theme {
 }
 ```
 
+As you can see a lot of methods register other components from `/app` folder - Post types, Taxonomies, Widgets,
+support of 3d-party plugins (these components extends 3d-party plugins a bit).
+
+Now you understand how Theme Setup and Components registration works and we can continue to the next big 
+feature of our theme - Views!
+
 **************************
 **Next:** 
-[Theme Functionality](Theme-Functionality)
+[Views: Template Hierarchy](Templates-Hierarchy)
