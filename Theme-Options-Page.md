@@ -89,6 +89,19 @@ class Theme_Settings extends \JustCoded\WP\Framework\Admin\Theme_Settings {
 
 For more information on fields and panel/tabs methods you can read on [official documentation](http://www.titanframework.net/docs/).
 
+### Registering Theme Settings
+
+To register Theme Settings we create an instance inside `functions.php` file: 
+
+**functions.php**
+```php
+<?php
+
+// ...
+$settings = \Boilerplate\Theme\Admin\Theme_Settings::instance();
+
+```
+
 ### Printing values from Theme Settings
 
 To get value from settings page you can simple use `ThemeSettings::get()` method like this:
