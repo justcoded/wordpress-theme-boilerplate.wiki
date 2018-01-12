@@ -2,9 +2,9 @@ If you never work with PHP Frameworks and have experience only with CMSes (WordP
 then we recommend to learn several technical topics, which helps you to better understand other documentation 
 articles. 
 
-*** Object-oriented Code**
-*** Namespaces and Autoload**
-*** MVC Pattern**
+* ** Object-oriented Code**
+* ** Namespaces and Autoload**
+* ** MVC Pattern**
 
 You can find below a short description of each topic and related links.
 
