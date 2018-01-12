@@ -210,4 +210,4 @@ feature of our theme - Views!
 
 **************************
 **Next:** 
-[Views: Template Hierarchy](Templates-Hierarchy)
+[Views: Template Hierarchy](Views:-Templates-Hierarchy)
