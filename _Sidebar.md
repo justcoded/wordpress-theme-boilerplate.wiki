@@ -7,6 +7,7 @@
 * [Templates Layouts](Templates-Layouts)
 * [Post Types and Taxonomies](Post-Types-and-Taxonomies)
 * [Data Models](Data-Models)
+* [Theme Options Page](Theme-Options-Page)
 * [Assets Cache Combine](Assets-Cache-Combine)
 * [Child Themes](Child-Themes)
 * [Extending Boilerplate](Extending-Boilerplate)
