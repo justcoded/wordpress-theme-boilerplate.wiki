@@ -3,11 +3,11 @@
 The organization of a theme is very similar to modern PHP Frameworks. 
 All code is divided into five main folders:
 
-* `app/` – contains theme Components and Models definition (object-oriented code for all theme features and data providers)
-* `inc/` – contains simple functions, which are required inside the theme (like helpers or template functions)
-* `views/` – theme templates 
-* `assets/` – theme public files like CSS and JavaCcript
-* `config/` _(optional)_ – different configuration data 
+* `app/` – contains theme Components and Models definition (object-oriented code for all theme features and data providers);
+* `inc/` – contains simple functions, which are required inside the theme (like helpers or template functions);
+* `views/` – theme templates ;
+* `assets/` – public theme files like CSS and JavaScript;
+* `config/` _(optional)_ – different configuration data.
 
 Theme root looks like this:
 
@@ -48,7 +48,7 @@ Example of assets folder structure:
 
 ### `app` code base
 
-`app` folder contains all theme custom features and data-related logic code. Each theme component is represented by independent class object, one class definition per file. 
+`app` folder contains all theme custom features and data-related logic code. Each theme component is represented by an independent class object, one class definition per file. 
 We group classes based on their type (Post type, taxonomy, model, widget) or logical meaning 
 (Supports, Web, Admin). So default `app` structure looks as follows:
 
