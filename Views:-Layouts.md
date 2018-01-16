@@ -1,28 +1,20 @@
 After reading through this guide, you will:
 
-* Understand the Layouts and recognize how it extends and complements the WordPress template hierarchy.
+* Understand the Layouts and recognize how they extend and complement the WordPress template hierarchy.
 * Know what is meant by the DRY Principle, why being DRY beats being WET, and see how most WordPress themes are WET.
 
 ## Template Hierarchy
 
-WordPress is pretty smart. Every time you load up a request it will search for the most relevant 
-template available in your theme and load it. This is the Template Hierarchy in action and it enables 
-us to easily customize the appearance of our sites.
+WordPress is pretty smart. Every time you load up a request, it will search for the most relevant template available in your theme and load it. This is the Template Hierarchy in action, and it enables us to customize the appearance of our sites easily.
 
-Want to customize a specific page named "About"? Just copy `page.php`, to `page-about.php` and edit 
-away to your heart's content. You only need to look at the success of WordPress to realize that 
-this system works because of its simplicity and accessibility. But it doesn't work perfectly.
+Want to customize a specific page named "About"? Just copy `page.php`, to `page-about.php` and edit away to your heart's content. You only need to look at the success of WordPress to realize that this system works because of its simplicity and accessibility. But it doesn't work perfectly.
 
-To prevent each new template from having a duplicate header, footer and sidebar, WordPress 
-encourages you to separate that code into other templates and include them with the `get_header()`, 
-`get_footer()` and `get_sidebar()` functions (all of which are based on get_template_part). Whilst 
-this makes your code more manageable, with only one edit needed to implement a change across all 
-templates, it still duplicates code that simply doesn't need to be duplicated; the code which calls 
-each of those templates.
+To prevent each new template from having a duplicate header, footer and sidebar, WordPress encourages you to separate that code into other templates and include them with the `get_header()`, 
+`get_footer()` and `get_sidebar()` functions (all of which are based on get_template_part). While it makes your code more manageable, with only one edit needed to implement a change across all templates, it still duplicates code that simply doesn't need to be duplicated; the code which calls each of those templates.
 
 ## Layoutless templates
 
-In your typical layoutless theme, every page template will look something like the following:
+In your typical layoutless theme, every page template will look something like this:
 
 ```php
 <?php get_header(); ?>
@@ -35,9 +27,7 @@ In your typical layoutless theme, every page template will look something like t
 <?php get_footer(); ?>
 ```
 
-Even though we know that every template will take this base format and render the header, footer, 
-sidebar calls each time, we still need to continuously repeat the code to keep WordPress happy; 
-it's laborious and unnecessary.
+Even though we know that every template will take this base format and render the header, footer, sidebar calls each time, we still need to continuously repeat the code to keep WordPress happy. It's laborious and unnecessary.
 
 ## Enter DRY
 **DRY** simply means **D**on't **R**epeat **Y**ourself and conforming to the **DRY Principle** means:
@@ -45,21 +35,15 @@ it's laborious and unnecessary.
 > Every piece of knowledge must have a single, unambiguous, authoritative representation within 
 > a system.
 
-So whilst we have a base format for our pages, this "knowledge" is written countless times, 
-spread across numerous files and has no authoritative representation. This is the opposite of 
-**DRY** code and it's usually described as being **WET**, meaning that you **W**rite **E**verything **T**wice.
+So while we have a base format for our pages, this "knowledge" is written countless times, spread across numerous files, and has no authoritative representation. It is the opposite of **DRY** code and it's usually described as being **WET**, meaning that you **W**rite **E**verything **T**wice.
 
-As you can see from the standard template, WordPress goes beyond Continously Repeating Yourself. 
-Whatever you want to call it, it wastes your time when creating the code, when reading 
-the code and when editing the code; it's a lose-lose-lose situation (plus repetition is only 
-fun in rhetoric) but it's easy enough to avoid.
+As you can see from the standard template, WordPress goes beyond Continuously Repeating Yourself. 
+Whatever you want to call it, it wastes your time when creating the code, when reading the code, and when editing the code. It's a lose-lose-lose situation (plus repetition is only fun in rhetoric), but it's easy enough to avoid it.
 
 ## Create layout and stay DRY
 
-The goal of a layout is to remove any repeated markup from individual templates and put it 
-into a single file. This file, `views/layouts/main.php` becomes the single, unambiguous, authoritative representation 
-of knowledge (i.e. the main format code). By doing this we can put the focus entirely on the page 
-specific markup and loop, simplifying our templates to look like this:
+The goal of a layout is to remove any repeated markup from individual templates and put it into a single file. This file, `views/layouts/main.php` becomes the single, unambiguous, authoritative representation of
+ knowledge (i.e. the main format code). By doing this, we can put the focus entirely on the page specific markup and loop, simplifying our templates to look like this:
 
 ```php
 <?php 
@@ -250,8 +234,7 @@ inside each other. This is the main advantage of Layouts over Theme Wrapper.
 
 ### Step 4: Include partials
 
-Even when we use layouts as base wrapper html, it can be pretty big. Or different layouts can share 
-similar parts. To stay **DRY** we create small templates, which can be included in other templates and 
+Even when we use layouts as base wrapper HTML, it can be pretty big. Or different layouts can share similar parts. To stay **DRY** we create small templates, which can be included in other templates, and 
 call them **partials**. Generic partials are placed in `views/partials/` folder.
 
 To include another template you can use View component method `include()`:
@@ -260,18 +243,11 @@ To include another template you can use View component method `include()`:
 <?php $this->include( 'folder/template-name', $params ); ?>
 ```
 
-This method replace WordPress core `get_template_part()` function. It support child themes as well, 
-so if you created a child theme you can re-write specific view files inside child theme as usual
-WordPress templates.
+This method replaces WordPress core `get_template_part()` function. It supports child themes as well, so if you created a child theme, you can re-write specific view files inside child theme as usual WordPress templates.
 
 ### Summary
 
-Effectively we've started and ended with the standard WordPress Template Hierarchy, but grabbed 
-the base format from the appropriate layout file in between. The markup of our content is wrapped 
-between our base markup, the cycle completes and the layout's job is now done. In fact, 
-because the layout system starts and ends with the output from the standard Template Hierarchy, 
-the vast majority of issues can be resolved just by looking through and understanding the 
-Template Hierarchy Codex Page.
+Effectively we've started and ended with the standard WordPress Template Hierarchy, but grabbed the base format from the appropriate layout file in between. The markup of our content is wrapped between our base markup, the cycle completes, and the layout's job is now done. In fact, because the layout system starts and ends with the output from the standard Template Hierarchy, the vast majority of issues can be resolved just by looking through and understanding the Template Hierarchy Codex Page.
 
 ## Layouts load process
 
