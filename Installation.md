@@ -10,10 +10,10 @@ We do not recommend using this boilerplate to develop themes that will be sold o
 
 ## Installation from scratch
 
-If you develop a new project from scratch we recommend using [WordPress Starter](https://github.com/justcoded/wordpress-starter)
+If you develop a new project from scratch, we recommend using [WordPress Starter](https://github.com/justcoded/wordpress-starter)
 to setup WordPress, plugins, and quickly generate a new theme.
 
-After creating a composer project you will need to run custom composer command:
+After creating a composer project, you will need to run custom composer command:
 
     composer wp:theme
 
@@ -30,19 +30,18 @@ Without any arguments it will print these usage instructions:
          -dir        Themes base directory. Default to 'wp-content/themes'
          -s          Silent install, setup theme without confirmation message
 
-For example, you want to create a theme for "The Times" newspaper, so the command will looks like this:
+For example, you want to create a theme for "The Times" newspaper so that the command will look like this:
 
     composer wp:theme -- the-times -t "The Times" -ns "TheTimes"
 
-After the sucessfull message, you can start using/developing a theme.
+After the successful message, you can start using/developing a theme.
 
 *If you don't have WordPress Theme Framework and Titan Framework plugin installed 
-(or they are disabled) you will see a notice on a WordPress Dashboard and PHP Fatal error 
-on frontend.*
+(or they are disabled) you will see a notice on a WordPress Dashboard and PHP Fatal error on the frontend.*
 
-## Adding a boilerplate without WordPress Starter / composer
+## Adding a boilerplate without WordPress Starter/composer
 
-To add this boilerplate to some project you will need to download the following packages manually:
+To add this boilerplate to some project, you will need to download the following packages manually:
  
 – [Theme Boilerplate](https://github.com/justcoded/wordpress-theme-boilerplate/) `master` branch or latest tag.
 – [Theme Framework](https://github.com/justcoded/wordpress-theme-framework/) `master` branch or latest ta.
@@ -52,8 +51,7 @@ Then unzip the boilerplate into `wp-content/themes/boilerplate` folder. Also, un
 `wp-content/plugins/` folder and activate them via WordPress Dashboard.
 
 *If you don't have WordPress Theme Framework and Titan Framework plugin installed 
-(or they are disabled) you will see a notice on a WordPress Dashbboard and PHP Fatal error 
-on frontend.*
+(or they are disabled) you will see a notice on a WordPress Dashboard and PHP Fatal error on the frontend.*
 
 
 **************************
