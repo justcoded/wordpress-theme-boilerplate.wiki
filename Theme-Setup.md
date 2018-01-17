@@ -210,4 +210,4 @@ feature of our theme - Views!
 
 **************************
 **Next:** 
-[Views: Template Hierarchy](Views:-Templates-Hierarchy)
+[Views: Template Hierarchy](https://github.com/justcoded/wordpress-theme-boilerplate/wiki/Views:-Templates-Hierarchy)

@@ -101,4 +101,4 @@ is `views/employee/taxonomy-department`._
 
 **************************
 **Next:** 
-[Views: Layouts](Views:-Layouts)
+[Views: Layouts](https://github.com/justcoded/wordpress-theme-boilerplate/wiki/Views:-Layouts)
