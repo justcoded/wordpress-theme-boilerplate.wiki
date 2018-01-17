@@ -53,7 +53,7 @@ Also, unzip framework plugins into
 `wp-content/plugins/` folder and activate them via WordPress Dashboard.
 
 *If you don't have WordPress Theme Framework and Titan Framework plugin installed 
-(or they are disabled) you will see a notice on a WordPress Dashboard and PHP Fatal error on the frontend.*
+(or they are disabled) you will see a notice in WordPress Dashboard and PHP Fatal error in the frontend.*
 
 
 **************************
