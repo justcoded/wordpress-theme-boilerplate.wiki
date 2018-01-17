@@ -1,7 +1,7 @@
-Standard template system is updated into **views**. This means, that all templates are moved under 
-`views` folder. Furthermore, all templates were grouped in one more directory level by section.
+The standard template system is updated into **views**. It means that all templates are moved to
+`views` folder. Furthermore, all templates have been grouped in one more directory level by section.
 
-So in general all template files are located like this:
+So, in general, all template files are located like this:
 
     /views/{section}/ .. files ..
 
@@ -17,7 +17,7 @@ By default we have several pre-defined view section names:
 	│   ├── post/               # → Post templates (like index, archive, single, etc.)
 	│   └── search/             # → Search templates
 
-**All template names are following standard WordPress [Template Hierarchy](https://developer.wordpress.org/themes/basics/template-hierarchy/) 
+**All template names follow standard WordPress [Template Hierarchy](https://developer.wordpress.org/themes/basics/template-hierarchy/) 
 namings.**
 
 Let's check how standard Template Hierarchy works with views system:
@@ -81,22 +81,21 @@ will be still available:
 	│   │   ├── single-{slug}.php   
 	│   │   └── single.php      # → Custom post type single template   
 
-_In our practice we found that standard archive pages are not very useful. Because you can't control
-page title, description, featured image, etc. All is hard-coded inside the template or theme options
-and it's not trivial for the final administrator to edit this content._
+_In our practice we found that standard archive pages are not very useful: you cannot control the page title, description, featured image, etc. Everything is hard-coded in the template or theme options
+and it's not straightforward for the site administrator to edit this content._
 
-_We recommend to create custom template files with custom query/custom loop to display custom post type
+_We recommend creating custom template files with custom query/custom loop to display custom post type
 archives. **In our development we usually place custom template file for CPT archive inside CPT templates
 folder**._
 
 ### Custom taxonomies
 
-For **custom taxonomies** default template will be:
+For **custom taxonomies** the default template will be:
 
 	├── views/   
 	│   ├── {cpt ID}/archive-{taxonomy ID}.php
 
-_Example: If you created taxonomy "department" and attached it to CPT "employee", than correct template 
+_Example: If you created taxonomy "department" and attached it to CPT "employee", then the correct template 
 is `views/employee/taxonomy-department`._
 
 **************************

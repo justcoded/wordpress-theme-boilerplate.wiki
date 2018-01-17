@@ -1,5 +1,4 @@
-Data models are used to get data, run query with different parameters, etc. To sum up they used to 
-separate application **Data layer** from **View layer**.
+Data models are used to get data, run queries with different parameters, and to separate application **Data layer** from **View layer**.
 
 We recommend to keep Models small and group data functions in Models by such criteria:
 
@@ -8,17 +7,15 @@ We recommend to keep Models small and group data functions in Models by such cri
 
 Models help us to keep templates clean from business logic and data queries.
 
-_Example: We have list of partners on the Homepage (or list of Team members). To not overload our
-template code with writing WP_Query call - we move it to a separate object called **Model**._
+_Example: We have a list of partners on the Homepage (or list of Team members). In order not to overload our template code with writing WP_Query call, we move it to a separate object called **Model**._
 
 Model classes have to extend Framework base `Model` class:
 
     class MyModel extends \JustCoded\ThemeFramework\Object\Model {}
 
-Framework base `Model` class defines magic `__get()`, `__set()` methods, which allow to have aliases
-for methods to be used as properties. 
+Framework base `Model` class defines magic `__get()`, `__set()` methods, which allow having aliases for methods to be used as properties. 
 
-Let's check an example of whole Model class:
+Let's check an example of the whole Model class:
 
 ```php
 <?php
@@ -46,7 +43,7 @@ class Homepage extends Model {
 }
 ```
 
-Inside the template we create an object of this class and then can use property alias `$model->partners`
+Inside the template, we create an object of this class and then can use property alias `$model->partners`
 to get access to the created query:
 
 ```php
@@ -73,8 +70,8 @@ $model = new Homepage();
 
 There are 2 special methods to run WP_Query inside Models:
 
-* `wp_query($params, __METHOD__)` used to create WP_Query object for simple queries without pagination. It also cache this query in parent Model class.
-* `archive_query($params, __METHOD__)` used to create WP_Query with pagination support. Useful if you use static page as Custom Post Type archive.
+* `wp_query($params, __METHOD__)` is used to create WP_Query object for simple queries without pagination. It also caches this query in parent Model class.
+* `archive_query($params, __METHOD__)` is used to create WP_Query with pagination support. It's good to use a static page as Custom Post Type archive.
 
 **Example**
 

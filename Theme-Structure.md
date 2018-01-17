@@ -1,20 +1,20 @@
-## Files Structure
+## File Structure
 
-The organization of a theme is very similar to a modern PHP Frameworks. 
-All code is divided into 5 main folders:
+The organization of the theme is very similar to modern PHP Frameworks. 
+All code is split into five main folders:
 
-* `app/` - contains theme Components and Models definition (object-oriented code for all theme features and data providers)
-* `inc/` - contains simple functions, which are required inside the theme (like helpers or template functions)
-* `views/` - theme templates 
-* `assets/` - theme public files like css and javascript
-* `config/` _(optional)_ - different configuration data 
+* `app/` – contains theme Components and Models definition (object-oriented code for all theme features and data providers);
+* `inc/` – contains simple functions, which are required inside the theme (like helpers or template functions);
+* `views/` – theme templates ;
+* `assets/` – public theme files like CSS and JavaScript;
+* `config/` _(optional)_ – various configuration data.
 
 Theme root looks like this:
 
 	├── app/                    # → Main theme code should be added here
 	├── assets/                 # → Public assets should be placed here
-	├── config/                 # → Specific configuration files for 3d-party plugins/libraries
-	├── inc/                    # → Simple functions, which are not related to a specific component
+	├── config/                 # → Specific configuration files for 3rd-party plugins/libraries
+	├── inc/                    # → Simple functions not related to a specific component
 	├── views/                  # → Templates
 	│
     ├── .htaccess               # → Security: deny access to a theme codebase
@@ -26,14 +26,14 @@ Theme root looks like this:
 
 ### `assets` folder
 
-Assets are public downloadable resources such as CSS, JavaScript, fonts and images. 
+Assets are downloadable public resources such as CSS, JavaScript, fonts and images. 
 
-Theme doesn't have any gulp/webpack json settings here, because we prefer to keep theme assets 
+Theme doesn't have any gulp/webpack json settings here because we prefer to keep theme assets 
 clean and do not overload it with source SCSS files or a lot of javascript libraries.
 
-We usually develop nice, responsive html/css code separately based on our [web starter kit](https://github.com/justcoded/web-starter-kit). 
-It has a lot of tools inside and we don't see any reasons to merge this web starter kit with WordPress theme.
-This allows to speed up theme development using several developers for creating high-quality HTML/CSS and WordPress code/template.
+We usually develop nice, responsive HTML/CSS code separately based on our [web starter kit](https://github.com/justcoded/web-starter-kit). 
+It has a lot of tools inside, and we don't see any reasons to merge this web starter kit with WordPress theme.
+This allows to speed up theme development using several developers to create high-quality HTML/CSS and WordPress code/template.
 
 Example of assets folder structure:
 
@@ -48,8 +48,7 @@ Example of assets folder structure:
 
 ### `app` code base
 
-`app` folder contains all theme custom features and data-related logic code. Each theme component 
-is represented by independent class object, one class definition per file. 
+`app` folder contains all theme custom features and data-related logic code. Each theme component is represented by an independent class object, one class definition per file. 
 We group classes based on their type (Post type, taxonomy, model, widget) or logical meaning 
 (Supports, Web, Admin). So default `app` structure looks as follows:
 
@@ -70,19 +69,17 @@ We group classes based on their type (Post type, taxonomy, model, widget) or log
 	│   └── Theme.php           # → Main theme class, which registers all other components
 	│
 
-Theme is loaded inside `functions.php`. During the code execution we create a singleton instance of a
-`Theme` class object, which is defined inside `app/Theme.php`. This class do pretty standard things,
+The theme is loaded inside `functions.php`. During the code execution, we create a singleton instance of a `Theme` class object, which is defined inside `app/Theme.php`. This class does pretty standard things,
 like describing sidebars, widgets, post types, image sizes, etc.
 
 Also `Theme` defines other Components (like Load More, Contact Form 7 support, etc.).  
 
 ### `inc` folder
 
-Some cases still require simple functions like helpers, generic hooks registration or some html-related 
-template print functions. We moved them to a separate folder, called `inc`:
+In some cases, you will still require simple functions like helpers, generic hooks registration, or some HTML-related template print functions. We moved them to a separate folder called `inc`:
 
 	│
-	├── inc/                    # → Simple functions, which are not related to a specific component
+	├── inc/                    # → Simple functions not related to a specific component
 	│   ├── helpers.php         # → Helper functions like data formatters or adapter functions
 	│   ├── hooks.php           # → Registering some template related hooks (like body class logic, etc.) 
 	│   └── template-funcs.php  # → "The"-loop related functions (like posted_on(), etc.)
@@ -90,7 +87,7 @@ template print functions. We moved them to a separate folder, called `inc`:
 
 ### `views` templates
 
-All templates is moved to a separate folder, called `views` (modern name of php templates, used inside 
+All templates have been moved to a separate folder called `views` (modern name of PHP templates used inside 
 PHP Frameworks). Views templates can inherit each other.
 
 Default views folder has such required folders:
@@ -109,18 +106,17 @@ Default views folder has such required folders:
 	│   └── search/             # → Search templates
 	│
 	
-You can read more details in [Templates Hierarchy](Templates-Hierarchy) and [Templates Layouts](Templates-Layouts) topics. 
+You can read more in [Templates Hierarchy](Templates-Hierarchy) and [Templates Layouts](Templates-Layouts) topics. 
 
 ## Loading process
 
-During WordPress load it includes theme `functions.php` file. We tried to keep this file as simple as possible.
-Inside this file we do the following things:
+On WordPress load, it includes theme `functions.php` file. We tried to keep this file as simple as possible and do the following inside it:
 
 * Check theme requirements (framework plugin installed and activated).
 * Include theme helper functions (`/inc/*`).
 * Register Autoloader to load classes automatically from `/app/` folder.
 * Launch Theme Setup by creating a `Theme` class instance.
-* Registers Theme Options page by creating a `Theme_Settings` class instance.
+* Register Theme Options page by creating a `Theme_Settings` class instance.
 
 All other classes are included "on demand", based on [PSR-4 Autoloader](Getting-Started).
 
@@ -132,7 +128,7 @@ All other classes are included "on demand", based on [PSR-4 Autoloader](Getting-
  */
 
 /**
- * We need to check that required plugins are active and installed
+ * We need to make sure the required plugins are active and installed
  */
 require_once get_template_directory() . '/requirements.php';
 if ( ! Just_Theme_Framework_Checker::single()->check_requirements() ) {

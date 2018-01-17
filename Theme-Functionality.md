@@ -1,5 +1,5 @@
-While main code base is object-oriented, we still need simple functions for trivial things. 
-This functionality is placed inside `inc` folder. By default we have 3 files inside:
+While the main code base is object-oriented, we still need simple functions for trivial things. 
+This functionality is placed inside `inc` folder. There are 3 files inside be default:
 
 - `helpers.php`
 - `hooks.php`
@@ -7,18 +7,13 @@ This functionality is placed inside `inc` folder. By default we have 3 files ins
 
 ### Helpers
 
-Helpers are simple functions, which perform some simple data processing. This can be some data formatters,
-format adapters or similar.
+Helpers are simple functions, which perform some simple data processing. They can be some data formatters, format adapters, or similar.
 
-_Example: we have product catalog on our site (no e-commerce) and we need have a lot of product banners
-over the site. Each banner print price along all other information and you want to be sure it has the 
-same format like "{currency} {amount with 2 digits}". You can create simple helper function `{prefix}_price()`, 
-and use it inside the templates_ 
+_Example: we have a product catalogue on our site (no e-commerce), and we need to have a lot of product banners over the site. Each banner prints price along with all other information and you want to be sure it has the same format like "{currency} {amount with 2 digits}". You can create a simple helper function `{prefix}_price()`, and use it inside the templates_ 
 
 ### Hooks
 
-Major of hooks are registered inside the `app`. However there are some hooks, which are not important or
-has very generic definition. We place such hooks inside this file.
+Most hooks are registered inside the `app`. However, there are some hooks, which are not important or have a very generic definition. We place such hooks inside this file.
 
 _Example: Body class adjustment based on some logic._
 
@@ -26,8 +21,8 @@ _Example: Excerpt length hook._
 
 ### Template functions
 
-The main part of the Wordpress templates is [The Loop](https://codex.wordpress.org/The_Loop). Functions,
-which generates some content for post/pages or custom post types are added here.
+The main part of Wordpress templates is [The Loop](https://codex.wordpress.org/The_Loop). Functions,
+that generate some content for post/pages or custom post types, are added here.
 
 _Example: `{prefix}_posted_on()` printed formatted post date_
  

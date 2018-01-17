@@ -1,7 +1,7 @@
-Theme setup is started from creating an instance of `{Vendor}\Theme\Theme` class, defined 
+Theme setup starts with the creation of an instance of `{Vendor}\Theme\Theme` class defined 
 inside `app/Theme.php` file (instance is created inside theme `functions.php` file).
  
-> Your class should extends from `\JustCoded\WP\Framework\Theme` class!
+> Your class should extend from `\JustCoded\WP\Framework\Theme` class!
 
 **functions.php**
 ```php
@@ -20,7 +20,7 @@ namespace Boilerplate\Theme;
 /**
  * Theme main entry point
  *
- * Theme setup functions, assets, post types, taxonomies declarations
+ * Theme setup functions, assets, post types, taxonomy declarations
  */
 class Theme extends \JustCoded\WP\Framework\Theme {
 	// ...
@@ -30,9 +30,7 @@ class Theme extends \JustCoded\WP\Framework\Theme {
 **`\JustCoded\WP\Framework\Theme`** base class has a lot of properties and methods, which already have some
 registered hooks and extending WordPress functionality.
 
-You will need to create `register_assets()` method inside your Theme class. This method register styles and
-scripts to be included in `wp_head()` or `wp_footer()`. After that you can re-write some base properties or
-methods to re-configure your theme (or you can add new features if you need of course).
+You will need to create a `register_assets()` method inside your Theme class. This method registers styles and scripts to be included in `wp_head()` or `wp_footer()`. After that, you can re-write some base properties or methods to re-configure your theme or add new features as needed.
 
 Below you can find a full list of properties and methods available in `\JustCoded\WP\Framework\Theme`.
 
@@ -202,11 +200,9 @@ class Theme extends \JustCoded\WP\Framework\Theme {
 }
 ```
 
-As you can see a lot of methods register other components from `/app` folder - Post types, Taxonomies, Widgets,
-support of 3d-party plugins (these components extends 3d-party plugins a bit).
+As you can see, a lot of methods register other components from `/app` folder – post types, taxonomies, widgets, support of 3rd-party plugins (these components extend 3d-party plugins a bit).
 
-Now you understand how Theme Setup and Components registration works and we can continue to the next big 
-feature of our theme - Views!
+Now you understand how Theme Setup and Component registration works so we can move forward to the next big feature of our theme – Views!
 
 **************************
 **Next:** 

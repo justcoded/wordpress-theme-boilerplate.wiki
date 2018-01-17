@@ -1,15 +1,12 @@
-Each theme has some options to be set like social links, footer text or 404 page settings.
+Each theme has some options to be set like social links, footer text, or 404 page settings.
 
-If you use [Advanced Custom Fields PRO](https://www.advancedcustomfields.com) plugin (costs 69 AUD) - you can use
-ACF interface to create all settings you need. However if you don't want to pay any $$ for this feature,
-you use another plugin to create your settings page.
+If you use [Advanced Custom Fields PRO](https://www.advancedcustomfields.com) plugin (costs 69 AUD), you can use ACF interface to create all the settings you need. However, if you don't want to spend some bucks on this feature, you can use another plugin to create your settings page.
 
-We prefer to use [Titan Framework](http://www.titanframework.net/) to build custom admin pages. 
+We prefer [Titan Framework](http://www.titanframework.net/) to build custom admin pages. 
 
 ## Using Titan Framework and ThemeSettings class
 
-For faster start we use small class object which simplify usage of Titan Framework. To create new theme
-settings page you need to create a class similar to this:
+To jumpstart, we use a small class object which simplifies the usage of Titan Framework. To create new theme settings page, you need to create a class similar to this one:
 
 ```php
 <?php
@@ -104,7 +101,7 @@ $settings = \Boilerplate\Theme\Admin\Theme_Settings::instance();
 
 ### Printing values from Theme Settings
 
-To get value from settings page you can simple use `ThemeSettings::get()` method like this:
+To get value from settings page you can simply use a `ThemeSettings::get()` method like this:
 
 ```php
 <?php
