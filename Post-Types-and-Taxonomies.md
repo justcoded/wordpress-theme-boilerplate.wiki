@@ -1,11 +1,11 @@
-Detailed documentation on Post type and Taxonomy components you can find in Theme Framework documentation:
+You can find a detailed documentation on Post type and Taxonomy components in Theme Framework documentation:
 
 * [Post Type](https://github.com/justcoded/wordpress-theme-framework/wiki/Component-Post_Type)
 * [Taxonomy](https://github.com/justcoded/wordpress-theme-framework/wiki/Component-Taxonomy)
 
 ## Post Type
 
-To register a new Custom Post Type you need to define a class, extended from Framework Post_Type:
+To register a new Custom Post Type, you need to define a class, extended from Framework Post_Type:
 
 ```php
 <?php
@@ -78,7 +78,7 @@ class Theme extends \JustCoded\WP\Framework\Theme {
 
 ## Taxonomy
 
-To register a new Taxonomy you need to define a new class, extended from Framework Taxonomy:
+To register a new Taxonomy, you need to define a new class, extended from the Framework Taxonomy:
 
 ```php
 <?php
