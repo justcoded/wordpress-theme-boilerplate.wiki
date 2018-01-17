@@ -1,6 +1,6 @@
-## Files Structure
+## File Structure
 
-The organization of a theme is very similar to modern PHP Frameworks. 
+The organization of the theme is very similar to modern PHP Frameworks. 
 All code is divided into five main folders:
 
 * `app/` – contains theme Components and Models definition (object-oriented code for all theme features and data providers);
