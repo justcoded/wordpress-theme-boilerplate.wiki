@@ -1,5 +1,5 @@
-We do not recommend using this boilerplate to develop themes that will be sold on resources like 
-[themeforest](https://themeforest.net/). This theme is good for the custom development of medium and big sites with a custom design.
+This boilerplate theme is good for the custom development of medium and big sites with a custom design. We do not recommend using it to develop themes that will be sold on resources like 
+[themeforest](https://themeforest.net/).
 
 ## Requirements
 
