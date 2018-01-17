@@ -1,20 +1,20 @@
 ## File Structure
 
 The organization of the theme is very similar to modern PHP Frameworks. 
-All code is divided into five main folders:
+All code is split into five main folders:
 
 * `app/` – contains theme Components and Models definition (object-oriented code for all theme features and data providers);
 * `inc/` – contains simple functions, which are required inside the theme (like helpers or template functions);
 * `views/` – theme templates ;
 * `assets/` – public theme files like CSS and JavaScript;
-* `config/` _(optional)_ – different configuration data.
+* `config/` _(optional)_ – various configuration data.
 
 Theme root looks like this:
 
 	├── app/                    # → Main theme code should be added here
 	├── assets/                 # → Public assets should be placed here
-	├── config/                 # → Specific configuration files for 3d-party plugins/libraries
-	├── inc/                    # → Simple functions, which are not related to a specific component
+	├── config/                 # → Specific configuration files for 3rd-party plugins/libraries
+	├── inc/                    # → Simple functions not related to a specific component
 	├── views/                  # → Templates
 	│
     ├── .htaccess               # → Security: deny access to a theme codebase
