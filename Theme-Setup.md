@@ -206,4 +206,4 @@ Now you understand how Theme Setup and Component registration works so we can mo
 
 **************************
 **Next:** 
-[Views — Template Hierarchy](Views:-Templates-Hierarchy)
+[Views: Template Hierarchy](Views:-Templates-Hierarchy)
