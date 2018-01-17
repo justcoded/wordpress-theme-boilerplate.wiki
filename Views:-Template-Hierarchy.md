@@ -90,7 +90,7 @@ folder**._
 
 ### Custom taxonomies
 
-For **custom taxonomies** default template will be:
+For **custom taxonomies** the default template will be:
 
 	├── views/   
 	│   ├── {cpt ID}/archive-{taxonomy ID}.php
