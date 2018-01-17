@@ -1,4 +1,4 @@
-Theme setup is started with creating an instance of `{Vendor}\Theme\Theme` class, defined 
+Theme setup starts with the creation of an instance of `{Vendor}\Theme\Theme` class defined 
 inside `app/Theme.php` file (instance is created inside theme `functions.php` file).
  
 > Your class should extend from `\JustCoded\WP\Framework\Theme` class!
@@ -30,7 +30,7 @@ class Theme extends \JustCoded\WP\Framework\Theme {
 **`\JustCoded\WP\Framework\Theme`** base class has a lot of properties and methods, which already have some
 registered hooks and extending WordPress functionality.
 
-You will need to create `register_assets()` method inside your Theme class. This method registers styles and scripts to be included in `wp_head()` or `wp_footer()`. After that, you can re-write some base properties or methods to re-configure your theme (or you can add new features if you need of course).
+You will need to create a `register_assets()` method inside your Theme class. This method registers styles and scripts to be included in `wp_head()` or `wp_footer()`. After that, you can re-write some base properties or methods to re-configure your theme or add new features as needed.
 
 Below you can find a full list of properties and methods available in `\JustCoded\WP\Framework\Theme`.
 
