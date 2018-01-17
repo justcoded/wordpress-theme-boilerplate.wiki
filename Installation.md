@@ -6,7 +6,7 @@ This boilerplate theme is good for the custom development of medium and big site
 * PHP >= 7.0
 * WordPress 4.9+
 * [WordPress Theme Framework](https://github.com/justcoded/wordpress-theme-framework/) plugin
-* [Titam Framework](http://www.titanframework.net/) plugin (optionally, but recommended)
+* [Titam Framework](http://www.titanframework.net/) plugin (optional, but recommended)
 
 ## Installation from scratch
 
