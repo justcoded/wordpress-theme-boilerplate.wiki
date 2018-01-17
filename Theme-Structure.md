@@ -76,10 +76,10 @@ Also `Theme` defines other Components (like Load More, Contact Form 7 support, e
 
 ### `inc` folder
 
-Some cases still require simple functions like helpers, generic hooks registration or some html-related template print functions. We moved them to a separate folder, called `inc`:
+In some cases, you will still require simple functions like helpers, generic hooks registration, or some HTML-related template print functions. We moved them to a separate folder called `inc`:
 
 	│
-	├── inc/                    # → Simple functions, which are not related to a specific component
+	├── inc/                    # → Simple functions not related to a specific component
 	│   ├── helpers.php         # → Helper functions like data formatters or adapter functions
 	│   ├── hooks.php           # → Registering some template related hooks (like body class logic, etc.) 
 	│   └── template-funcs.php  # → "The"-loop related functions (like posted_on(), etc.)
@@ -110,8 +110,7 @@ You can read more in [Templates Hierarchy](Templates-Hierarchy) and [Templates L
 
 ## Loading process
 
-During WordPress load it includes theme `functions.php` file. We tried to keep this file as simple as possible.
-Inside this file we do the following:
+On WordPress load, it includes theme `functions.php` file. We tried to keep this file as simple as possible and do the following inside it:
 
 * Check theme requirements (framework plugin installed and activated).
 * Include theme helper functions (`/inc/*`).
