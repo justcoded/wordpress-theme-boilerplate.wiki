@@ -70,8 +70,8 @@ $model = new Homepage();
 
 There are 2 special methods to run WP_Query inside Models:
 
-* `wp_query($params, __METHOD__)` used to create WP_Query object for simple queries without pagination. It also caches this query in parent Model class.
-* `archive_query($params, __METHOD__)` used to create WP_Query with pagination support. It's good to use a static page as Custom Post Type archive.
+* `wp_query($params, __METHOD__)` is used to create WP_Query object for simple queries without pagination. It also caches this query in parent Model class.
+* `archive_query($params, __METHOD__)` is used to create WP_Query with pagination support. It's good to use a static page as Custom Post Type archive.
 
 **Example**
 
