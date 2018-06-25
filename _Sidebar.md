@@ -10,6 +10,6 @@
 * [Post Types and Taxonomies](Post-Types-and-Taxonomies)
 * [Theme Options Page](Theme-Options-Page)
 * [Assets Cache Combine](Assets-Cache-Combine)
+* [Dummy Data Generator](Dummy-Data-Generator)
 * [Child Themes](Child-Themes)
 * [Extending Boilerplate](Extending-Boilerplate)
-* [Dummy Data Generator](Dummy-Data-Generator)
