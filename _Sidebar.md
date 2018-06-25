@@ -12,3 +12,4 @@
 * [Assets Cache Combine](Assets-Cache-Combine)
 * [Child Themes](Child-Themes)
 * [Extending Boilerplate](Extending-Boilerplate)
+* [Dummy Data Generator](Dummy-Data-Generator)
