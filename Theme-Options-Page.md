@@ -114,4 +114,4 @@ echo esc_html( Theme_Settings::get( 'copyright_text' ) );
 
 **************************
 **Next:** 
-[Assets Cache Combine](Assets-Cache-Combine)
+[Dummy Data Generator](Dummy-Data-Generator)
