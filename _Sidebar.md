@@ -3,7 +3,7 @@
 * [Installation](Installation)
 * [Theme Structure](Theme-Structure)
 * [Theme Setup](Theme-Setup)
-* [Views: Templates Hierarchy](https://github.com/justcoded/wordpress-theme-boilerplate/wiki/Views:-Templates-Hierarchy)
+* [Views: Template Hierarchy](https://github.com/justcoded/wordpress-theme-boilerplate/wiki/Views:-Template-Hierarchy)
 * [Views: Layouts](https://github.com/justcoded/wordpress-theme-boilerplate/wiki/Views:-Layouts)
 * [Data Models](Data-Models)
 * [Theme Functionality](Theme-Functionality)
