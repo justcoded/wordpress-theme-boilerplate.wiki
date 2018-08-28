@@ -4,7 +4,3 @@ To make a pattern you need to add `faker` method inside a Post type class. This 
 
 You can read more details on Framework wiki page: [FakerPress Support](https://github.com/justcoded/wordpress-theme-framework/wiki/Supports-Faker-Press)
 
-
-**************************
-**Next:** 
-[Assets Cache Combine](Assets-Cache-Combine)
