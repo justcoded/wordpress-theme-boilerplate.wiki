@@ -28,7 +28,7 @@ For example let's generate a theme with such parameters:
 
 #### Clean up
 
-No let's remove all unnecessary code, which we already have in the main theme:
+Now let's remove all unnecessary code, which we already have in the main theme:
 
 * assets
 * app classes
